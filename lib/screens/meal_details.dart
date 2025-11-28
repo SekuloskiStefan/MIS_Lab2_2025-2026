@@ -6,13 +6,11 @@ import '../widgets/meal_details_title.dart';
 import '../widgets/meal_details_data.dart';
 
 class MealDetailsPage extends StatelessWidget {
-  const MealDetailsPage({super.key});
+  final MealDetails mealDetails;
+  const MealDetailsPage({super.key, required this.mealDetails});
 
   @override
   Widget build(BuildContext context) {
-    final mealDetails =
-        ModalRoute.of(context)!.settings.arguments as MealDetails;
-
     return Scaffold(
       backgroundColor: Colors.red.shade50,
       body: SingleChildScrollView(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:lab_2_2025_2026/models/meal_details_model.dart';
 import 'package:lab_2_2025_2026/models/meal_model.dart';
 
 import '../models/food_category_model.dart';
@@ -8,14 +9,14 @@ class ApiService {
   Future<List<FoodCategory>> loadCategoryList() async {
     List<FoodCategory> categoryList = [];
 
-    final detailResponse = await http.get(
+    final categoryResponse = await http.get(
       Uri.parse('https://www.themealdb.com/api/json/v1/1/categories.php'),
     );
 
-    if (detailResponse.statusCode == 200) {
-      final detailData = jsonDecode(detailResponse.body);
+    if (categoryResponse.statusCode == 200) {
+      final categoryData = jsonDecode(categoryResponse.body);
 
-      final foodCategoryData = detailData['categories'] as List<dynamic>?;
+      final foodCategoryData = categoryData['categories'] as List<dynamic>?;
 
       categoryList = foodCategoryData != null
           ? foodCategoryData
@@ -30,16 +31,16 @@ class ApiService {
   Future<List<Meal>> loadMealsList(String foodCategory) async {
     List<Meal> mealsList = [];
 
-    final detailResponse = await http.get(
+    final mealsResponse = await http.get(
       Uri.parse(
         'https://www.themealdb.com/api/json/v1/1/filter.php?c=${foodCategory}',
       ),
     );
 
-    if (detailResponse.statusCode == 200) {
-      final detailData = jsonDecode(detailResponse.body);
+    if (mealsResponse.statusCode == 200) {
+      final loadMealsData = jsonDecode(mealsResponse.body);
 
-      final mealsData = detailData['meals'] as List<dynamic>?;
+      final mealsData = loadMealsData['meals'] as List<dynamic>?;
 
       mealsList = mealsData != null
           ? mealsData.map((meal) => Meal.fromJson(meal)).toList()
@@ -49,19 +50,47 @@ class ApiService {
     return mealsList;
   }
 
-  Future<FoodCategory?> searchFoodCategoryByName(String name) async {
+  Future<List<Meal>> searchMealByName(String name) async {
+    List<Meal> searchedMealsList = [];
+
     try {
-      final response = await http.get(
-        Uri.parse('https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}'),
+      final searchResponse = await http.get(
+        Uri.parse(
+          'https://www.themealdb.com/api/json/v1/1/search.php?s=${name.toLowerCase()}',
+        ),
       );
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        return FoodCategory.fromJson(data);
+      if (searchResponse.statusCode == 200) {
+        final searchData = json.decode(searchResponse.body);
+
+        final searchedMealsData = searchData['meals'] as List<dynamic>?;
+
+        searchedMealsList = searchedMealsData != null
+            ? searchedMealsData.map((meal) => Meal.fromJson(meal)).toList()
+            : <Meal>[];
+
+        return searchedMealsList;
       }
-      return null;
+      return searchedMealsList;
     } catch (e) {
-      return null;
+      return searchedMealsList;
     }
+  }
+
+  Future<MealDetails?> loadMealDetails(int mealID) async {
+    final mealDetailsResponse = await http.get(
+      Uri.parse(
+        'https://www.themealdb.com/api/json/v1/1/filter.php?c=${mealID}',
+      ),
+    );
+
+    if (mealDetailsResponse.statusCode == 200) {
+      final mealDetailsData = jsonDecode(mealDetailsResponse.body);
+
+      final mealDetails = mealDetailsData['meals'] as MealDetails;
+      return mealDetails;
+    }
+
+    return null;
   }
 }

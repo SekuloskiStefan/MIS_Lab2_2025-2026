@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lab_2_2025_2026/screens/meal_details.dart';
 import 'package:lab_2_2025_2026/screens/home.dart';
 
 void main() {
@@ -18,10 +17,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
       ),
       initialRoute: "/",
-      routes: {
-        "/": (context) => const MyHomePage(title: 'TheMeal App'),
-        "/mealDetails": (context) => const MealDetailsPage(),
-      },
+      routes: {"/": (context) => const MyHomePage(title: 'TheMeal App')},
     );
   }
 }

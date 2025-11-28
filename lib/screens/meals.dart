@@ -138,12 +138,19 @@ class _MealsPageState extends State<MealsPage> {
       _isSearching = true;
     });
 
-    _filteredMeals = _mealsList
-        .where((meal) => meal.name.toLowerCase().contains(_searchQuery))
-        .toList();
+    final searchedMeals = await _apiService.searchMealByName(name);
+
+    // _filteredMeals = _mealsList
+    //     .where((meal) => meal.name.toLowerCase().contains(_searchQuery))
+    //     .toList();
 
     setState(() {
       _isSearching = false;
+      if (searchedMeals.isNotEmpty) {
+        _filteredMeals = searchedMeals;
+      } else {
+        _filteredMeals = [];
+      }
       print(_filteredMeals.toString());
     });
   }
