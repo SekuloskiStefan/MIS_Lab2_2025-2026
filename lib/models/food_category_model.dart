@@ -12,7 +12,7 @@ class FoodCategory {
   });
 
   FoodCategory.fromJson(Map<String, dynamic> data)
-    : id = data['idCategory'],
+    : id = int.parse(data['idCategory']),
       name = data['strCategory'],
       imgURL = data['strCategoryThumb'],
       description = data['strCategoryDescription'];
