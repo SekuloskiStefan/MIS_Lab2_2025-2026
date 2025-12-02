@@ -37,7 +37,7 @@ class MealDetails {
     }
 
     return MealDetails(
-      id: data['idMeal'] ?? '',
+      id: int.parse(data['idMeal']),
       name: data['strMeal'] ?? '',
       category: data['strCategory'] ?? '',
       area: data['strArea'] ?? '',

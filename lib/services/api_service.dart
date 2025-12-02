@@ -78,17 +78,47 @@ class ApiService {
   }
 
   Future<MealDetails?> loadMealDetails(int mealID) async {
+    List<MealDetails> mealDetailsList = [];
+
     final mealDetailsResponse = await http.get(
       Uri.parse(
-        'https://www.themealdb.com/api/json/v1/1/filter.php?c=${mealID}',
+        'https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealID}',
       ),
     );
 
     if (mealDetailsResponse.statusCode == 200) {
       final mealDetailsData = jsonDecode(mealDetailsResponse.body);
 
-      final mealDetails = mealDetailsData['meals'] as MealDetails;
-      return mealDetails;
+      final mealDetailsListData = mealDetailsData['meals'] as List<dynamic>?;
+      mealDetailsList = mealDetailsListData != null
+          ? mealDetailsListData
+                .map((mealDetails) => MealDetails.fromJson(mealDetails))
+                .toList()
+          : <MealDetails>[];
+      return mealDetailsList[0];
+    }
+
+    return null;
+  }
+
+  Future<MealDetails?> randomMealDetails() async {
+    List<MealDetails> randomMealDetailsList = [];
+
+    final randomMealDetailsResponse = await http.get(
+      Uri.parse('https://www.themealdb.com/api/json/v1/1/random.php'),
+    );
+
+    if (randomMealDetailsResponse.statusCode == 200) {
+      final randomMealDetailsData = jsonDecode(randomMealDetailsResponse.body);
+
+      final randomMealDetailsListData =
+          randomMealDetailsData['meals'] as List<dynamic>?;
+      randomMealDetailsList = randomMealDetailsListData != null
+          ? randomMealDetailsListData
+                .map((mealDetails) => MealDetails.fromJson(mealDetails))
+                .toList()
+          : <MealDetails>[];
+      return randomMealDetailsList[0];
     }
 
     return null;

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lab_2_2025_2026/models/food_category_model.dart';
 import 'package:lab_2_2025_2026/widgets/food_category_grid.dart';
 
+import '../models/meal_details_model.dart';
 import '../services/api_service.dart';
+import 'meal_details.dart';
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -33,7 +35,39 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(widget.title),
+            ElevatedButton(
+              onPressed: () async {
+                MealDetails? randomMeal = await _apiService.randomMealDetails();
+                MealDetails mealDetails;
+                if (randomMeal != null) {
+                  mealDetails = randomMeal;
+                } else {
+                  mealDetails = MealDetails(
+                    id: 0,
+                    name: '',
+                    category: '',
+                    area: '',
+                    instructions: '',
+                    imgURL: '',
+                    ingredients: [],
+                  );
+                }
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => MealDetailsPage(mealDetails: mealDetails),
+                  ),
+                );
+              },
+              child: const Text('Random recipe'),
+            ),
+          ],
+        ),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
